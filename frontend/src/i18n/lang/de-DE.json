@@ -660,6 +660,21 @@
 		}
 	},
 	"filters": {
+		"bar": {
+			"searchPlaceholder": "Aufgaben durchsuchen",
+			"people": "Personen",
+			"me": "Ich",
+			"searchPeople": "Person suchen",
+			"searchLabels": "Label suchen",
+			"anyOfHint": "Zeigt Aufgaben, auf die einer der gewählten Werte zutrifft.",
+			"due": "Fällig",
+			"anyDue": "Egal wann",
+			"hideDone": "Erledigte ausblenden",
+			"custom": "Eigene Bedingung",
+			"removeCustom": "Eigene Bedingung entfernen",
+			"reset": "Zurücksetzen",
+			"advanced": "Erweitert"
+		},
 		"title": "Filter",
 		"clear": "Filter zurücksetzen",
 		"showResults": "Ergebnisse anzeigen",

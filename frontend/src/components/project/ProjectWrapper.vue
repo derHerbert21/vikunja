@@ -68,6 +68,7 @@
 			</SwitchView>
 			<slot name="header" />
 		</div>
+		<slot name="filterbar" />
 		<CustomTransition name="fade">
 			<Message
 				v-if="currentProject.is_archived"

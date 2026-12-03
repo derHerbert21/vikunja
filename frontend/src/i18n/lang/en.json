@@ -680,6 +680,21 @@
     }
   },
   "filters": {
+    "bar": {
+      "searchPlaceholder": "Search tasks",
+      "people": "People",
+      "me": "Me",
+      "searchPeople": "Search people",
+      "searchLabels": "Search labels",
+      "anyOfHint": "Shows tasks that match any of the selected values.",
+      "due": "Due",
+      "anyDue": "Any time",
+      "hideDone": "Hide done",
+      "custom": "Custom condition",
+      "removeCustom": "Remove custom condition",
+      "reset": "Reset",
+      "advanced": "Advanced"
+    },
     "title": "Filters",
     "clear": "Clear Filters",
     "showResults": "Show results",

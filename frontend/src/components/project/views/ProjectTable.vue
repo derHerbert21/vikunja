@@ -78,7 +78,7 @@
 						</Card>
 					</template>
 				</Popup>
-				<FilterPopup
+				<FilterSearch
 					v-if="!isSavedFilterProject({id: projectId})"
 					v-model="params"
 					:view-id="viewId"
@@ -86,6 +86,16 @@
 					@update:modelValue="taskList.loadTasks()"
 				/>
 			</div>
+		</template>
+
+		<template #filterbar>
+			<FilterBar
+				v-if="!isSavedFilterProject({id: projectId})"
+				v-model="params"
+				:view-id="viewId"
+				:project-id="projectId"
+				@update:modelValue="taskList.loadTasks()"
+			/>
 		</template>
 
 		<template #default>
@@ -361,7 +371,8 @@ import DateTableCell from '@/components/tasks/partials/DateTableCell.vue'
 import CommentCount from '@/components/tasks/partials/CommentCount.vue'
 import FancyCheckbox from '@/components/input/FancyCheckbox.vue'
 import Sort from '@/components/tasks/partials/Sort.vue'
-import FilterPopup from '@/components/project/partials/FilterPopup.vue'
+import FilterBar from '@/components/project/partials/FilterBar.vue'
+import FilterSearch from '@/components/project/partials/FilterSearch.vue'
 import Pagination from '@/components/misc/Pagination.vue'
 import Popup from '@/components/misc/Popup.vue'
 import AddTask from '@/components/tasks/AddTask.vue'
@@ -470,6 +481,11 @@ const taskDetailRoutes = computed(() => Object.fromEntries(
 </script>
 
 <style lang="scss" scoped>
+.filter-container {
+	display: flex;
+	align-items: center;
+}
+
 .table {
 	background: transparent;
 	overflow-x: auto;

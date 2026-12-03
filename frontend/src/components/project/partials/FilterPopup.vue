@@ -1,11 +1,11 @@
 <template>
 	<XButton
-		variant="secondary"
-		icon="filter"
-		:class="{'has-filters': hasFilters}"
+		:variant="variant"
+		:icon="iconProp"
+		:class="{'has-filters': showIndicator && hasFilters}"
 		@click="() => modalOpen = true"
 	>
-		{{ $t('filters.title') }}
+		{{ label || $t('filters.title') }}
 	</XButton>
 	<Modal
 		:enabled="modalOpen"
@@ -30,6 +30,7 @@
 
 <script setup lang="ts">
 import {computed, ref, watch, nextTick} from 'vue'
+import type {IconProp} from '@fortawesome/fontawesome-svg-core'
 
 import Filters from '@/components/project/partials/Filters.vue'
 
@@ -37,15 +38,29 @@ import type {EditableTaskCollection} from '@/types/EditableTaskCollection'
 import {type TaskFilterParams} from '@/client/queries/tasks'
 import {useProjects} from '@/composables/useProjects'
 
-const props = defineProps<{
+const props = withDefaults(defineProps<{
 	modelValue: TaskFilterParams,
 	projectId?: number,
 	viewId?: number,
-}>()
+	label?: string,
+	icon?: string,
+	variant?: 'primary' | 'secondary' | 'tertiary',
+	showIndicator?: boolean,
+}>(), {
+	projectId: undefined,
+	viewId: undefined,
+	label: '',
+	icon: 'filter',
+	variant: 'secondary',
+	showIndicator: true,
+})
 
 const emit = defineEmits<{
 	'update:modelValue': [value: TaskFilterParams]
 }>()
+
+// Typed as a plain string: IconProp together with withDefaults blows up the type checker (TS2590).
+const iconProp = computed(() => props.icon as IconProp)
 
 const projectList = useProjects()
 

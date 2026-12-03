@@ -6,15 +6,23 @@
 		:view-id
 	>
 		<template #header>
-			<div class="filter-container">
-				<FilterPopup
-					v-if="!isSavedFilterProject(project)"
-					v-model="params"
-					:view-id="viewId"
-					:project-id="projectId"
-					@update:modelValue="updateFilters"
-				/>
-			</div>
+			<FilterSearch
+				v-if="!isSavedFilterProject(project)"
+				v-model="params"
+				:view-id="viewId"
+				:project-id="projectId"
+				@update:modelValue="updateFilters"
+			/>
+		</template>
+
+		<template #filterbar>
+			<FilterBar
+				v-if="!isSavedFilterProject(project)"
+				v-model="params"
+				:view-id="viewId"
+				:project-id="projectId"
+				@update:modelValue="updateFilters"
+			/>
 		</template>
 
 		<template #default>
@@ -328,7 +336,8 @@ import {useTaskDragState} from '@/composables/useTaskDragState'
 import {useAuthStore} from '@/stores/auth'
 
 import ProjectWrapper from '@/components/project/ProjectWrapper.vue'
-import FilterPopup from '@/components/project/partials/FilterPopup.vue'
+import FilterBar from '@/components/project/partials/FilterBar.vue'
+import FilterSearch from '@/components/project/partials/FilterSearch.vue'
 import KanbanCard from '@/components/tasks/partials/KanbanCard.vue'
 import Dropdown from '@/components/misc/Dropdown.vue'
 import DropdownItem from '@/components/misc/DropdownItem.vue'
@@ -909,7 +918,8 @@ $filter-container-height: '1rem - #{$switch-view-height}';
 .kanban {
 	overflow-x: auto;
 	overflow-y: hidden;
-	block-size: calc(#{$crazy-height-calculation});
+	// --filter-bar-height is set by FilterBar on the project wrapper.
+	block-size: calc(#{$crazy-height-calculation} - var(--filter-bar-height, 0px));
 	margin: 0 -1.5rem;
 	padding: 0 1.5rem;
 
@@ -918,7 +928,7 @@ $filter-container-height: '1rem - #{$switch-view-height}';
 	}
 
 	@media screen and (max-width: $tablet) {
-		block-size: calc(#{$crazy-height-calculation} - #{$filter-container-height} + 9px);
+		block-size: calc(#{$crazy-height-calculation} - #{$filter-container-height} + 9px - var(--filter-bar-height, 0px));
 		scroll-snap-type: x mandatory;
 		margin: 0 -0.5rem;
 

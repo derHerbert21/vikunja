@@ -10,7 +10,7 @@
 				<SortPopup
 					v-model="sortByParam"
 				/>
-				<FilterPopup
+				<FilterSearch
 					v-if="!isSavedFilterProject(project)"
 					v-model="params"
 					:view-id="viewId"
@@ -18,6 +18,16 @@
 					@update:modelValue="loadTasks()"
 				/>
 			</div>
+		</template>
+
+		<template #filterbar>
+			<FilterBar
+				v-if="!isSavedFilterProject(project)"
+				v-model="params"
+				:view-id="viewId"
+				:project-id="projectId"
+				@update:modelValue="loadTasks()"
+			/>
 		</template>
 
 		<template #default>
@@ -108,7 +118,8 @@ import ProjectWrapper from '@/components/project/ProjectWrapper.vue'
 import ButtonLink from '@/components/misc/ButtonLink.vue'
 import AddTask from '@/components/tasks/AddTask.vue'
 import SingleTaskInProject from '@/components/tasks/partials/SingleTaskInProject.vue'
-import FilterPopup from '@/components/project/partials/FilterPopup.vue'
+import FilterBar from '@/components/project/partials/FilterBar.vue'
+import FilterSearch from '@/components/project/partials/FilterSearch.vue'
 import Nothing from '@/components/misc/Nothing.vue'
 import Pagination from '@/components/misc/Pagination.vue'
 import SortPopup from '@/components/project/partials/SortPopup.vue'
