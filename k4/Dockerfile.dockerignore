@@ -1,0 +1,16 @@
+# Gilt statt der .dockerignore im Hauptordner, wenn mit k4/Dockerfile gebaut wird.
+# Pfade sind relativ zum Hauptordner des Repos.
+.git
+files/
+dist/
+logs/
+docs/
+.devenv/
+.direnv/
+.idea/
+*.db
+*.zip
+frontend/node_modules/
+frontend/.direnv
+frontend/dist
+k4/dev/
